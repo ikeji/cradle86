@@ -1,6 +1,6 @@
 [submodule "HIDOS"]
 	path = HIDOS
-	url = git@github.com:ikeji/HIDOS.git
+	url = https://github.com/ikeji/HIDOS.git
 [submodule "tiny-vi-clone"]
 	path = tiny-vi-clone
 	url = https://github.com/ikeji/tiny-vi-clone.git

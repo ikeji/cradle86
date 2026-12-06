@@ -16,7 +16,7 @@ RESET_VEC_BIN = reset_vec.bin
 
 # Path to the Pico SDK. Adjust if necessary, or set it as an environment variable.
 # The '?=' operator allows this to be overridden from the command line (e.g., make PICO_SDK_PATH=/path/to/sdk)
-PICO_SDK_PATH ?= $(HOME)/tmp/pico-sdk
+PICO_SDK_PATH ?= /usr/src/pico-sdk
 
 # Adjust to your Pico's serial port. Use `ls /dev/ttyACM*` to find it.
 PORT      = /dev/ttyACM0
@@ -139,16 +139,16 @@ flash: build/v30_control.uf2
 
 # This target builds the firmware if it is missing or if its sources have changed.
 build/v30_control.uf2: main.cpp gpio_hidos.S usb_ports.c usb_ports.h usb_descriptors.c tusb_config.h CMakeLists.txt ../embedded-hidos/boot.img ../embedded-hidos/disk.img ../embedded-hidos/sanity.asm ../embedded-hidos/mandel.asm ../embedded-hidos/life.asm
-	make -C ../embedded-hidos all
+	$(MAKE) -C ../embedded-hidos all
 	@echo "--- Firmware not found or source changed, building... ---"
 	mkdir -p build
-	cd build && cmake -DPICO_SDK_PATH=$(PICO_SDK_PATH) .. && make
+	cd build && cmake -DPICO_SDK_PATH=$(PICO_SDK_PATH) .. && $(MAKE)
 	@echo "--- Firmware build complete. ---"
 
 ../embedded-hidos/boot.img:
-	make -C ../embedded-hidos boot.img
-../embedded-hidos/disk.img:
-	make -C ../embedded-hidos disk.img
+	$(MAKE) -C ../embedded-hidos all
+../embedded-hidos/disk.img: ../embedded-hidos/boot.img
+	@test -f $@ || $(MAKE) -C ../embedded-hidos disk.img
 
 # --- HIDOS Virtual Disk Server ---
 # Serves DISK_IMG to the HIDOS VM as drive B: over USB port 3 (read/write).

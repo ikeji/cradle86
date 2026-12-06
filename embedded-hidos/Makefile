@@ -97,11 +97,13 @@ LIFE.COM: life.asm
 ../tiny-vi-clone/%.exe ../sha1sum/%.exe:
 	git -C .. submodule update --init $(firstword $(subst /, ,$(patsubst ../%,%,$@)))
 
-$(VM_IO):
-	make -C ../HIDOS dos
+HIDOS_BIN_FILES = $(MSDOS) $(filter ../HIDOS/BUILD/BIN/%,$(DISK_FILES))
 
-../HIDOS/BUILD/BIN/COMMAND.COM:
-	make -C ../HIDOS dos
+$(VM_IO):
+	$(MAKE) -C ../HIDOS dos
+
+$(HIDOS_BIN_FILES): $(VM_IO)
+	@test -f $@ || $(MAKE) -C ../HIDOS dos
 
 clean:
 	@echo "Cleaning up..."

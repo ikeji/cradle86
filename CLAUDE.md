@@ -21,7 +21,7 @@ Most docs and commit messages are in Japanese. Commit messages follow the `feat:
 
 ## Build & run commands
 
-Toolchain: `nasm`, `ndisasm`, `bcc`/`ld86` (dev86), `expect`, `lrzsz` (`sx`/`rx`), `mtools` and `mkfs.fat`, plus the Pico SDK (`PICO_SDK_PATH`, which defaults to `~/tmp/pico-sdk` in `monitor/Makefile`). HIDOS also needs `gcc-multilib` and `libx86emu-dev` (`make -C HIDOS init`).
+Toolchain: `nasm`, `ndisasm`, `bcc`/`ld86` (dev86), `expect`, `lrzsz` (`sx`/`rx`), `mtools` and `mkfs.fat`, plus the Pico SDK (`PICO_SDK_PATH`, which defaults to `/usr/src/pico-sdk` in `monitor/Makefile`). HIDOS also needs `gcc-multilib` and `libx86emu-dev` (`make -C HIDOS init`).
 
 Firmware (run from `monitor/`):
 ```
