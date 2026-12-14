@@ -28,6 +28,7 @@ DISK_FILES = ../HIDOS/BUILD/BIN/COMMAND.COM \
 						 SANITY.COM \
 						 MANDEL.COM \
 						 LIFE.COM \
+						 BENCH.COM \
 						 ../tiny-vi-clone/vi.exe \
 						 ../tiny-vi-clone/vi-quiet.exe \
 						 ../sha1sum/sha1sum.exe \
@@ -93,6 +94,9 @@ MANDEL.COM: mandel.asm
 LIFE.COM: life.asm
 	nasm -f bin -o $@ $<
 
+BENCH.COM: bench.asm
+	nasm -f bin -o $@ $<
+
 # Prebuilt DOS tools from submodules (git submodule update --init)
 ../tiny-vi-clone/%.exe ../sha1sum/%.exe:
 	git -C .. submodule update --init $(firstword $(subst /, ,$(patsubst ../%,%,$@)))
@@ -107,5 +111,5 @@ $(HIDOS_BIN_FILES): $(VM_IO)
 
 clean:
 	@echo "Cleaning up..."
-	rm -f $(TARGET) $(DISK_TARGET) SANITY.COM MANDEL.COM LIFE.COM
+	rm -f $(TARGET) $(DISK_TARGET) SANITY.COM MANDEL.COM LIFE.COM BENCH.COM
 	@echo "Done."
